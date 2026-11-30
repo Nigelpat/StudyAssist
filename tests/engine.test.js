@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { words, sentences, validate, rankTerms, generate, grade, exportText } from '../src/engine.js';
+const sample='Photosynthesis is the conversion of light energy into chemical energy. Chlorophyll is a pigment that absorbs sunlight. Chloroplasts are organelles that perform photosynthesis. Cellular respiration releases energy from glucose.';
+test('tokenizer drops stopwords and normalizes case',()=>assert.deepEqual(words('The ENERGY and sunlight'),['energy','sunlight']));
+test('sentence splitting supports bullets and deduplicates',()=>assert.deepEqual(sentences('- Plants absorb sunlight.\n- Plants absorb sunlight.\n- Cells store chemical energy.'),['Plants absorb sunlight.','Cells store chemical energy.']));
+test('rejects blank input',()=>assert.throws(()=>validate('  '),/Paste/));
+test('rejects oversize input',()=>assert.throws(()=>validate('a'.repeat(20001)),/20,000/));
+test('rejects insufficient notes',()=>assert.throws(()=>validate('The cat is here.'),/two distinct/));
+test('rejects invalid item count',()=>assert.throws(()=>generate(sample,2),/3 and 8/));
+test('ranks repeated terms higher',()=>assert.equal(rankTerms(['cells use energy','cells store nutrients'])[0][0],'cells'));
+test('generation is deterministic and respects limit',()=>{const a=generate(sample,3);assert.equal(a.summary.length,3);assert.equal(a.questions.length,3);assert.deepEqual(a,generate(sample,3));});
+test('extracts definitions and retains source context',()=>{const q=generate(sample).questions[0];assert.equal(q.answer,'Photosynthesis');assert.match(q.prompt,/^_____/);assert.ok(sample.includes(q.context));});
+test('grades normalized correct and incorrect answers',()=>{const q=generate(sample,3).questions;const r=grade(q,[' PHOTOSYNTHESIS! ','wrong','']);assert.equal(r.correct,1);assert.equal(r.percent,33);assert.equal(r.review.length,2);});
+test('grades perfect scores',()=>{const q=generate(sample,3).questions;assert.equal(grade(q,q.map(x=>x.answer)).percent,100);});
+test('export contains actual source material and answers',()=>{const t=exportText(generate(sample));assert.match(t,/STUDY GUIDE/);assert.match(t,/Answer: Photosynthesis/);});
