@@ -1,28 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyAssist | Your notes, organized</title><style>:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172c32;background:#f3f6f5;line-height:1.55;--accent:#126b61;--muted:#536a6e}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{height:76px;background:#fff;border-bottom:1px solid #dce6e2;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1160px)/2))}.brand{display:flex;gap:12px;align-items:center}.logo{background:var(--accent);color:white;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-size:26px;font-weight:800}.brand strong{display:block;font-size:20px;line-height:1.2}.brand small,.section-label,.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.6px;color:var(--accent)}.privacy{font-size:13px;color:var(--accent);background:#e9f5ef;border-radius:20px;padding:6px 12px}main{max-width:1208px;margin:auto;padding:28px 24px}.intro{margin:10px 0 26px}.intro h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.8px;line-height:1.12;margin:8px 0 12px}.intro>p:last-child{color:var(--muted);margin:0;font-size:16px}.workspace{display:grid;grid-template-columns:minmax(280px,0.85fr) minmax(0,1.4fr);gap:20px;align-items:start}.panel{background:white;border:1px solid #dce6e2;border-radius:17px;padding:24px;box-shadow:0 4px 15px #183e3010;min-width:0}h2{font-size:23px;letter-spacing:-.5px;margin:5px 0 16px}h3{font-size:16px;margin:16px 0 10px}label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}textarea,select,input{font:inherit;color:inherit;border:1px solid #b7c9c5;background:#fbfdfc;border-radius:9px;padding:10px 12px;width:100%}textarea{min-height:250px;resize:vertical;font-size:14px}button{font:inherit;font-size:14px;font-weight:650;border-radius:9px;cursor:pointer;padding:10px 14px;border:1px solid transparent}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #65b9aa;outline-offset:2px}.primary{background:var(--accent);color:white;width:100%;margin-top:14px}.primary:hover:not(:disabled){background:#0a5149}.secondary{background:white;border-color:#bed0cc;color:var(--accent)}.input-panel>.secondary{width:100%;margin-top:8px}.link{background:none;color:var(--accent);padding:0;text-align:left;text-decoration:underline}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin:5px 0 15px}.hint{font-size:12px;color:var(--muted)}#error{background:#fdf0ee;color:#9b3525;padding:9px;border-radius:8px;font-size:13px}.output-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.empty{min-height:395px;display:grid;align-content:center;justify-items:center;text-align:center;background:#f7faf8;border:1px dashed #cbdcd5;border-radius:12px;padding:30px;color:var(--muted)}.empty h3{color:#172c32}.empty-icon{background:#e1f1ec;color:var(--accent);display:grid;place-items:center;width:56px;height:56px;border-radius:15px;font-size:30px}.tabs{display:flex;gap:4px;background:#edf3f0;padding:5px;border-radius:10px}.tabs button{flex:1;color:var(--muted);background:transparent;padding:9px 4px}.tabs button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 4px #172c3220}.view{padding-top:8px}ol{padding-left:25px}li{padding:8px 0;border-bottom:1px solid #e6eeea;font-size:14px;overflow-wrap:anywhere}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:12px;background:#e8f3ef;color:#205c51;padding:5px 10px;border-radius:20px}.flashcard{min-height:190px;background:#eef5f2;border-radius:12px;display:grid;align-content:center;text-align:center;padding:25px;font-size:20px;overflow-wrap:anywhere}.flashcard p{margin:8px 0}#card-answer{color:var(--accent);font-weight:800}.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.question{padding:12px 0;border-bottom:1px solid #e6eeea}.question label{margin-top:0;overflow-wrap:anywhere}.question input{font-size:14px}#feedback{margin-top:16px;background:#eef5f2;padding:15px;border-radius:10px;overflow-wrap:anywhere}#feedback h3{margin-top:0}.good{color:#126b61}.bad{color:#a44228}footer{text-align:center;margin:28px 0 0;color:var(--muted);font-size:12px}@media(max-width:760px){header{padding:0 16px}.workspace{grid-template-columns:1fr}main{padding:16px}.panel{padding:18px}.empty{min-height:200px}.privacy{font-size:11px}.intro h1{letter-spacing:-1px}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyAssist | Your notes, organized</title><style>:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172c32;background:#f3f6f5;line-height:1.55;--accent:#126b61;--muted:#536a6e}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{height:76px;background:#fff;border-bottom:1px solid #dce6e2;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1160px)/2))}.brand{display:flex;gap:12px;align-items:center}.logo{background:var(--accent);color:white;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-size:26px;font-weight:800}.brand strong{display:block;font-size:20px;line-height:1.2}.brand small,.section-label,.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.6px;color:var(--accent)}.privacy{font-size:13px;color:var(--accent);background:#e9f5ef;border-radius:20px;padding:6px 12px}main{max-width:1208px;margin:auto;padding:28px 24px}.intro{margin:10px 0 26px}.intro h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.8px;line-height:1.12;margin:8px 0 12px}.intro>p:last-child{color:var(--muted);margin:0;font-size:16px}.workspace{display:grid;grid-template-columns:minmax(280px,0.85fr) minmax(0,1.4fr);gap:20px;align-items:start}.panel{background:white;border:1px solid #dce6e2;border-radius:17px;padding:24px;box-shadow:0 4px 15px #183e3010;min-width:0}h2{font-size:23px;letter-spacing:-.5px;margin:5px 0 16px}h3{font-size:16px;margin:16px 0 10px}label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}textarea,select,input{font:inherit;color:inherit;border:1px solid #b7c9c5;background:#fbfdfc;border-radius:9px;padding:10px 12px;width:100%}textarea{min-height:250px;resize:vertical;font-size:14px}button{font:inherit;font-size:14px;font-weight:650;border-radius:9px;cursor:pointer;padding:10px 14px;border:1px solid transparent}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #174c84;outline-offset:2px}.primary{background:var(--accent);color:white;width:100%;margin-top:14px}.primary:hover:not(:disabled){background:#0a5149}.secondary{background:white;border-color:#bed0cc;color:var(--accent)}.input-panel>.secondary{width:100%;margin-top:8px}.link{background:none;color:var(--accent);padding:0;text-align:left;text-decoration:underline}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin:5px 0 15px}.hint{font-size:12px;color:var(--muted)}#error{background:#fdf0ee;color:#9b3525;padding:9px;border-radius:8px;font-size:13px}.output-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.empty{min-height:395px;display:grid;align-content:center;justify-items:center;text-align:center;background:#f7faf8;border:1px dashed #cbdcd5;border-radius:12px;padding:30px;color:var(--muted)}.empty h3{color:#172c32}.empty-icon{background:#e1f1ec;color:var(--accent);display:grid;place-items:center;width:56px;height:56px;border-radius:15px;font-size:30px}.tabs{display:flex;gap:4px;background:#edf3f0;padding:5px;border-radius:10px}.tabs button{flex:1;color:var(--muted);background:transparent;padding:9px 4px}.tabs button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 4px #172c3220}.view{padding-top:8px}ol{padding-left:25px}li{padding:8px 0;border-bottom:1px solid #e6eeea;font-size:14px;overflow-wrap:anywhere}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:12px;background:#e8f3ef;color:#205c51;padding:5px 10px;border-radius:20px}.flashcard{min-height:190px;background:#eef5f2;border-radius:12px;display:grid;align-content:center;text-align:center;padding:25px;font-size:20px;overflow-wrap:anywhere}.flashcard p{margin:8px 0}#card-answer{color:var(--accent);font-weight:800}.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.question{padding:12px 0;border-bottom:1px solid #e6eeea}.question label{margin-top:0;overflow-wrap:anywhere}.question input{font-size:14px}#feedback{margin-top:16px;background:#eef5f2;padding:15px;border-radius:10px;overflow-wrap:anywhere}#feedback h3{margin-top:0}.good{color:#126b61}.bad{color:#a44228}footer{text-align:center;margin:28px 0 0;color:var(--muted);font-size:12px}@media(max-width:760px){header{padding:0 16px}.workspace{grid-template-columns:1fr}main{padding:16px}.panel{padding:18px}.empty{min-height:200px}.privacy{font-size:11px}.intro h1{letter-spacing:-1px}}
+
+#status:empty{margin:0}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">S</span><div><strong>StudyAssist</strong><small>STUDENT STUDY TOOL</small></div></div><span class="privacy">● Offline · Private</span></header>
 <main><section class="intro"><p class="eyebrow">YOUR PERSONAL STUDY WORKSPACE</p><h1>Turn notes into knowledge.</h1><p>Paste your course material to create a study guide, practice flashcards and test what you remember.</p></section>
-<div class="workspace"><section class="panel input-panel"><div class="section-label">01 / INPUT</div><h2>Course notes</h2><label for="notes">Paste your lecture notes or reading material</label><textarea id="notes" maxlength="20000" placeholder="Example: Photosynthesis is the process by which plants convert light energy into chemical energy."></textarea><div class="meta"><button id="example" class="link" type="button">Load example notes</button><span id="count">0 / 20,000</span></div><label for="limit">Maximum study items</label><select id="limit"><option>3</option><option selected>5</option><option>8</option></select><button id="generate" class="primary">Generate study materials</button><button id="reset" class="secondary">Clear session</button><p id="error" role="alert" hidden></p><p class="hint">Uses local keyword ranking and sentence extraction. Outputs are based on your notes; check their accuracy before studying.</p></section>
-<section class="panel output-panel"><div class="section-label">02 / REVIEW</div><div class="output-heading"><h2>Study materials</h2><button id="export" class="secondary" disabled>Export .txt</button></div><div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">✦</span><h3>Ready when you are</h3><p>Generate materials to see your guide, flashcards and practice quiz here.</p></div><div id="results" hidden><div class="tabs" role="group" aria-label="Study views"><button data-view="guide" aria-pressed="true">Study guide</button><button data-view="cards" aria-pressed="false">Flashcards</button><button data-view="quiz" aria-pressed="false">Quiz</button></div><div id="guide" class="view"><h3>Key ideas</h3><ol id="summary"></ol><h3>Important terms</h3><div id="keywords" class="chips"></div></div><div id="cards" class="view" hidden><p id="card-count" class="section-label"></p><div class="flashcard"><p id="card-prompt"></p><p id="card-answer" hidden></p></div><button id="reveal" class="primary">Reveal answer</button><div class="navigation"><button id="previous" class="secondary">← Previous</button><button id="next" class="secondary">Next →</button></div></div><div id="quiz" class="view" hidden><p class="hint">Fill in each blank using the exact term from your notes.</p><form id="quiz-form"><div id="questions"></div><button class="primary" type="submit">Check answers</button></form><div id="feedback" aria-live="polite" hidden></div></div></div></section></div><footer>StudyAssist · AI-assisted software development project · Local extractive NLP</footer></main><script>
+<div class="workspace"><section class="panel input-panel"><div class="section-label">01 / INPUT</div><h2>Course notes</h2><label for="notes">Paste your lecture notes or reading material</label><textarea id="notes" maxlength="20000" placeholder="Example: Photosynthesis is the process by which plants convert light energy into chemical energy."></textarea><div class="meta"><button id="example" class="link" type="button">Load example notes</button><span id="count">0 / 20,000</span></div><label for="limit">Maximum study items</label><select id="limit"><option>3</option><option selected>5</option><option>8</option></select><button id="generate" class="primary">Generate study materials</button><button id="reset" class="secondary">Clear session</button><p id="error" role="alert" hidden></p><p id="status" role="status" aria-live="polite" class="hint"></p><p class="hint">Uses local keyword ranking and sentence extraction. Outputs are based on your notes; check their accuracy before studying. Notes stay in this browser session. Exported files remain on your device after clearing.</p></section>
+<section class="panel output-panel"><div class="section-label">02 / REVIEW</div><div class="output-heading"><h2>Study materials</h2><button id="export" class="secondary" disabled>Export .txt</button></div><div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">✦</span><h3>Ready when you are</h3><p>Generate materials to see your guide, flashcards and practice quiz here.</p></div><div id="results" hidden><div class="tabs" role="group" aria-label="Study views"><button data-view="guide" aria-pressed="true">Study guide</button><button data-view="cards" aria-pressed="false">Flashcards</button><button data-view="quiz" aria-pressed="false">Quiz</button></div><div id="guide" class="view"><h3>Key ideas</h3><ol id="summary"></ol><h3>Important terms</h3><div id="keywords" class="chips"></div></div><div id="cards" class="view" hidden><p id="card-count" class="section-label"></p><div class="flashcard"><p id="card-prompt"></p><p id="card-answer" hidden></p></div><button id="reveal" class="primary" aria-controls="card-answer" aria-expanded="false">Reveal answer</button><div class="navigation"><button id="previous" class="secondary">← Previous</button><button id="next" class="secondary">Next →</button></div></div><div id="quiz" class="view" hidden><p class="hint">Fill in each blank using the exact term from your notes.</p><form id="quiz-form"><div id="questions"></div><button id="check-answers" class="primary" type="submit">Check answers</button></form><div id="feedback" aria-live="polite" hidden></div></div></div></section></div><footer>StudyAssist · AI-assisted software development project · Local extractive NLP</footer></main><script>
 // Pure, deterministic NLP helpers. No DOM or network access.
 const stop = new Set('a an the and or but of to in on at by for from with as is are was were be been being it its this that these those they their them we our you your he she his her which who what when where how why can could should would may might must will not no do does did have has had more most also than then into through during such each other some all about because between both only very over under'.split(' '));
 function words(text) {
   return (text.toLowerCase().match(/[a-z][a-z'-]*/g) || []).filter(w => w.length > 2 && !stop.has(w));
 }
 function sentences(text) {
-  return [...new Set(text.split(/\n+|(?<=[.!?])\s+/).map(s => s.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(s => words(s).length >= 3))];
+  const seen = new Set();
+  return text.split(/\n+|(?<=[.!?])\s+/).map(s => s.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(s => {
+    const key = s.toLowerCase().replace(/\s+/g, ' ');
+    if (words(s).length < 3 || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 function validate(text) {
   if (typeof text !== 'string' || !text.trim()) throw new Error('Paste some course notes or load the example first.');
   if (text.length > 20000) throw new Error('Please keep notes under 20,000 characters.');
   if (sentences(text).length < 2) throw new Error('Add at least two distinct sentences with meaningful details.');
 }
+// Count each term once per sentence; alphabetical ties make results deterministic.
 function rankTerms(items) {
   const counts = new Map();
   for (const sentence of items) for (const word of new Set(words(sentence))) counts.set(word, (counts.get(word) || 0) + 1);
   return [...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
 }
+// Normalize scores by sentence length, then restore the source order.
 function studyGuide(items, limit) {
   const terms = rankTerms(items);
   const weights = new Map(terms);
@@ -44,12 +54,13 @@ function makeQuestions(items, limit) {
     const subject = sentence.match(/^(?:The\s+)?([A-Za-z][A-Za-z -]{1,55}?)\s+(?:uses?|produces?|releases?|absorbs?|contains?|converts?|regulates?|stores?|provides?|requires?|occurs?|consists of)\s+/i);
     const candidate = (definition?.[1] || subject?.[1])?.trim();
     const fallback = [...new Set(words(sentence))].sort((a,b) => (rank.get(b)-rank.get(a)) || b.length-a.length);
-    const answer = [candidate, ...fallback].find(w => w && words(w).length && !used.has(w.toLowerCase()));
+    // A candidate must occur exactly once, so each question has one blank.
+    const patternFor = term => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+    const answer = [candidate, ...fallback].find(w => w && words(w).length && !used.has(w.toLowerCase()) && [...sentence.matchAll(patternFor(w))].length === 1);
     if (!answer) continue;
-    const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(`\\b${escaped}\\b`, 'gi');
+    const pattern = patternFor(answer);
     const prompt = sentence.replace(pattern, '_____');
-    if (prompt === sentence) continue;
+    if (prompt === sentence || (prompt.match(/_____/g) || []).length !== 1) continue;
     used.add(answer.toLowerCase());
     questions.push({prompt, answer, context: sentence});
     if (questions.length >= limit) break;
@@ -63,9 +74,16 @@ function generate(text, limit = 5) {
   return {...studyGuide(items, limit), questions: makeQuestions(items, limit)};
 }
 
-const normalize = value => String(value ?? '').toLowerCase().trim().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+// Keep decimal points and numeric minus signs; normalize word hyphens and incidental punctuation.
+const normalize = value => String(value ?? '').toLowerCase().trim()
+  .replace(/[‐‑‒–—]/g, '-')
+  .replace(/([a-z])-(?=[a-z])/g, '$1 ')
+  .replace(/[^a-z0-9\s.\-]/g, '')
+  .replace(/(?<!\d)\.|\.(?!\d)/g, '')
+  .replace(/-(?!\d)/g, '')
+  .replace(/\s+/g, ' ').trim();
 function grade(questions, answers) {
-  const results = questions.map((q, i) => ({...q, correct: Boolean(normalize(answers[i])) && normalize(answers[i]) === normalize(q.answer)}));
+  const results = questions.map((q, i) => ({...q, correct: Boolean(normalize(answers?.[i])) && normalize(answers?.[i]) === normalize(q.answer)}));
   const correct = results.filter(r => r.correct).length;
   return {results, correct, total: results.length, percent: results.length ? Math.round(100*correct/results.length) : 0,
     review: results.filter(r => !r.correct).map(r => r.answer)};
@@ -89,8 +107,19 @@ function showView(name) {
   for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === name));
   for (const id of ['guide','cards','quiz']) $(id).hidden = id !== name;
 }
+// Render only UI state; the engine owns analysis and scoring.
 function renderCard() {
-  const question = data.questions[cardIndex];
+  const question = data?.questions[cardIndex];
+  $('reveal').setAttribute('aria-expanded', 'false');
+  if (!question) {
+    $('card-count').textContent = 'NO CARDS';
+    $('card-prompt').textContent = 'No suitable single-blank questions. Try clearer notes.';
+    $('card-answer').textContent = '';
+    $('card-answer').hidden = true;
+    for (const id of ['reveal', 'previous', 'next']) $(id).disabled = true;
+    return;
+  }
+  $('reveal').disabled = false;
   $('card-count').textContent = `CARD ${cardIndex+1} OF ${data.questions.length}`;
   $('card-prompt').textContent = question.prompt;
   $('card-answer').textContent = question.answer;
@@ -103,6 +132,8 @@ function renderQuiz() {
   $('questions').replaceChildren();
   $('feedback').hidden = true;
   $('feedback').replaceChildren();
+  $('check-answers').disabled = !data.questions.length;
+  if (!data.questions.length) $('questions').append(element('p', 'No suitable quiz questions. Try clearer notes.'));
   data.questions.forEach((question,index) => {
     const box = element('div','','question');
     const label = element('label', `${index+1}. ${question.prompt}`);
@@ -117,25 +148,27 @@ function renderResults() {
   $('keywords').replaceChildren(...data.keywords.map(s => element('span',s,'chip')));
   cardIndex=0; renderCard(); renderQuiz(); showView('guide');
   $('empty').hidden=true; $('results').hidden=false; $('export').disabled=false;
+  $('status').textContent = `Generated ${data.summary.length} guide items and ${data.questions.length} practice questions.`;
 }
 $('notes').addEventListener('input',updateCount);
-$('example').addEventListener('click',()=>{ $('notes').value=example; updateCount(); $('error').hidden=true; });
+$('example').addEventListener('click',()=>{ $('notes').value=example; updateCount(); $('error').hidden=true; $('status').textContent='Example notes loaded.'; });
 $('generate').addEventListener('click',()=>{
   try { data=generate($('notes').value,Number($('limit').value)); $('error').hidden=true; renderResults(); }
-  catch(error) { $('error').textContent=error.message; $('error').hidden=false; }
+  catch(error) { $('status').textContent=''; $('error').textContent=error.message; $('error').hidden=false; }
 });
 $('reset').addEventListener('click',()=>{
   data=null; cardIndex=0; $('notes').value=''; $('limit').value='5'; updateCount();
   $('results').hidden=true; $('empty').hidden=false; $('error').hidden=true; $('export').disabled=true;
   $('summary').replaceChildren(); $('keywords').replaceChildren(); $('questions').replaceChildren(); $('feedback').replaceChildren();
-  $('card-prompt').textContent=''; $('card-answer').textContent=''; $('card-count').textContent=''; $('notes').focus();
+  $('card-prompt').textContent=''; $('card-answer').textContent=''; $('card-count').textContent=''; $('reveal').setAttribute('aria-expanded','false'); $('status').textContent='Session cleared. Downloaded files remain on your device.'; $('notes').focus();
 });
 for(const button of document.querySelectorAll('[data-view]')) button.addEventListener('click',()=>showView(button.dataset.view));
 $('previous').addEventListener('click',()=>{ if(cardIndex>0){cardIndex--;renderCard();} });
-$('next').addEventListener('click',()=>{ if(cardIndex<data.questions.length-1){cardIndex++;renderCard();} });
-$('reveal').addEventListener('click',()=>{ $('card-answer').hidden=!$('card-answer').hidden; $('reveal').textContent=$('card-answer').hidden?'Reveal answer':'Hide answer'; });
+$('next').addEventListener('click',()=>{ if(data && cardIndex<data.questions.length-1){cardIndex++;renderCard();} });
+$('reveal').addEventListener('click',()=>{ if(!data?.questions[cardIndex])return; $('card-answer').hidden=!$('card-answer').hidden; $('reveal').setAttribute('aria-expanded',String(!$('card-answer').hidden)); $('reveal').textContent=$('card-answer').hidden?'Reveal answer':'Hide answer'; });
 $('quiz-form').addEventListener('submit',event=>{
   event.preventDefault();
+  if(!data?.questions.length)return;
   const answers=data.questions.map((_,i)=>$(`answer-${i}`).value);
   const result=grade(data.questions,answers);
   const feedback=$('feedback'); feedback.replaceChildren(element('h3',`Score: ${result.correct}/${result.total} (${result.percent}%)`));
