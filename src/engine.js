@@ -4,18 +4,26 @@ export function words(text) {
   return (text.toLowerCase().match(/[a-z][a-z'-]*/g) || []).filter(w => w.length > 2 && !stop.has(w));
 }
 export function sentences(text) {
-  return [...new Set(text.split(/\n+|(?<=[.!?])\s+/).map(s => s.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(s => words(s).length >= 3))];
+  const seen = new Set();
+  return text.split(/\n+|(?<=[.!?])\s+/).map(s => s.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(s => {
+    const key = s.toLowerCase().replace(/\s+/g, ' ');
+    if (words(s).length < 3 || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 export function validate(text) {
   if (typeof text !== 'string' || !text.trim()) throw new Error('Paste some course notes or load the example first.');
   if (text.length > 20000) throw new Error('Please keep notes under 20,000 characters.');
   if (sentences(text).length < 2) throw new Error('Add at least two distinct sentences with meaningful details.');
 }
+// Count each term once per sentence; alphabetical ties make results deterministic.
 export function rankTerms(items) {
   const counts = new Map();
   for (const sentence of items) for (const word of new Set(words(sentence))) counts.set(word, (counts.get(word) || 0) + 1);
   return [...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
 }
+// Normalize scores by sentence length, then restore the source order.
 export function studyGuide(items, limit) {
   const terms = rankTerms(items);
   const weights = new Map(terms);
@@ -37,12 +45,13 @@ export function makeQuestions(items, limit) {
     const subject = sentence.match(/^(?:The\s+)?([A-Za-z][A-Za-z -]{1,55}?)\s+(?:uses?|produces?|releases?|absorbs?|contains?|converts?|regulates?|stores?|provides?|requires?|occurs?|consists of)\s+/i);
     const candidate = (definition?.[1] || subject?.[1])?.trim();
     const fallback = [...new Set(words(sentence))].sort((a,b) => (rank.get(b)-rank.get(a)) || b.length-a.length);
-    const answer = [candidate, ...fallback].find(w => w && words(w).length && !used.has(w.toLowerCase()));
+    // A candidate must occur exactly once, so each question has one blank.
+    const patternFor = term => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+    const answer = [candidate, ...fallback].find(w => w && words(w).length && !used.has(w.toLowerCase()) && [...sentence.matchAll(patternFor(w))].length === 1);
     if (!answer) continue;
-    const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(`\\b${escaped}\\b`, 'gi');
+    const pattern = patternFor(answer);
     const prompt = sentence.replace(pattern, '_____');
-    if (prompt === sentence) continue;
+    if (prompt === sentence || (prompt.match(/_____/g) || []).length !== 1) continue;
     used.add(answer.toLowerCase());
     questions.push({prompt, answer, context: sentence});
     if (questions.length >= limit) break;
@@ -56,9 +65,16 @@ export function generate(text, limit = 5) {
   return {...studyGuide(items, limit), questions: makeQuestions(items, limit)};
 }
 
-const normalize = value => String(value ?? '').toLowerCase().trim().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+// Keep decimal points and numeric minus signs; normalize word hyphens and incidental punctuation.
+const normalize = value => String(value ?? '').toLowerCase().trim()
+  .replace(/[‐‑‒–—]/g, '-')
+  .replace(/([a-z])-(?=[a-z])/g, '$1 ')
+  .replace(/[^a-z0-9\s.\-]/g, '')
+  .replace(/(?<!\d)\.|\.(?!\d)/g, '')
+  .replace(/-(?!\d)/g, '')
+  .replace(/\s+/g, ' ').trim();
 export function grade(questions, answers) {
-  const results = questions.map((q, i) => ({...q, correct: Boolean(normalize(answers[i])) && normalize(answers[i]) === normalize(q.answer)}));
+  const results = questions.map((q, i) => ({...q, correct: Boolean(normalize(answers?.[i])) && normalize(answers?.[i]) === normalize(q.answer)}));
   const correct = results.filter(r => r.correct).length;
   return {results, correct, total: results.length, percent: results.length ? Math.round(100*correct/results.length) : 0,
     review: results.filter(r => !r.correct).map(r => r.answer)};
