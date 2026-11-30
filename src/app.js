@@ -14,8 +14,19 @@ function showView(name) {
   for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === name));
   for (const id of ['guide','cards','quiz']) $(id).hidden = id !== name;
 }
+// Render only UI state; the engine owns analysis and scoring.
 function renderCard() {
-  const question = data.questions[cardIndex];
+  const question = data?.questions[cardIndex];
+  $('reveal').setAttribute('aria-expanded', 'false');
+  if (!question) {
+    $('card-count').textContent = 'NO CARDS';
+    $('card-prompt').textContent = 'No suitable single-blank questions. Try clearer notes.';
+    $('card-answer').textContent = '';
+    $('card-answer').hidden = true;
+    for (const id of ['reveal', 'previous', 'next']) $(id).disabled = true;
+    return;
+  }
+  $('reveal').disabled = false;
   $('card-count').textContent = `CARD ${cardIndex+1} OF ${data.questions.length}`;
   $('card-prompt').textContent = question.prompt;
   $('card-answer').textContent = question.answer;
@@ -28,6 +39,8 @@ function renderQuiz() {
   $('questions').replaceChildren();
   $('feedback').hidden = true;
   $('feedback').replaceChildren();
+  $('check-answers').disabled = !data.questions.length;
+  if (!data.questions.length) $('questions').append(element('p', 'No suitable quiz questions. Try clearer notes.'));
   data.questions.forEach((question,index) => {
     const box = element('div','','question');
     const label = element('label', `${index+1}. ${question.prompt}`);
@@ -42,25 +55,27 @@ function renderResults() {
   $('keywords').replaceChildren(...data.keywords.map(s => element('span',s,'chip')));
   cardIndex=0; renderCard(); renderQuiz(); showView('guide');
   $('empty').hidden=true; $('results').hidden=false; $('export').disabled=false;
+  $('status').textContent = `Generated ${data.summary.length} guide items and ${data.questions.length} practice questions.`;
 }
 $('notes').addEventListener('input',updateCount);
-$('example').addEventListener('click',()=>{ $('notes').value=example; updateCount(); $('error').hidden=true; });
+$('example').addEventListener('click',()=>{ $('notes').value=example; updateCount(); $('error').hidden=true; $('status').textContent='Example notes loaded.'; });
 $('generate').addEventListener('click',()=>{
   try { data=generate($('notes').value,Number($('limit').value)); $('error').hidden=true; renderResults(); }
-  catch(error) { $('error').textContent=error.message; $('error').hidden=false; }
+  catch(error) { $('status').textContent=''; $('error').textContent=error.message; $('error').hidden=false; }
 });
 $('reset').addEventListener('click',()=>{
   data=null; cardIndex=0; $('notes').value=''; $('limit').value='5'; updateCount();
   $('results').hidden=true; $('empty').hidden=false; $('error').hidden=true; $('export').disabled=true;
   $('summary').replaceChildren(); $('keywords').replaceChildren(); $('questions').replaceChildren(); $('feedback').replaceChildren();
-  $('card-prompt').textContent=''; $('card-answer').textContent=''; $('card-count').textContent=''; $('notes').focus();
+  $('card-prompt').textContent=''; $('card-answer').textContent=''; $('card-count').textContent=''; $('reveal').setAttribute('aria-expanded','false'); $('status').textContent='Session cleared. Downloaded files remain on your device.'; $('notes').focus();
 });
 for(const button of document.querySelectorAll('[data-view]')) button.addEventListener('click',()=>showView(button.dataset.view));
 $('previous').addEventListener('click',()=>{ if(cardIndex>0){cardIndex--;renderCard();} });
-$('next').addEventListener('click',()=>{ if(cardIndex<data.questions.length-1){cardIndex++;renderCard();} });
-$('reveal').addEventListener('click',()=>{ $('card-answer').hidden=!$('card-answer').hidden; $('reveal').textContent=$('card-answer').hidden?'Reveal answer':'Hide answer'; });
+$('next').addEventListener('click',()=>{ if(data && cardIndex<data.questions.length-1){cardIndex++;renderCard();} });
+$('reveal').addEventListener('click',()=>{ if(!data?.questions[cardIndex])return; $('card-answer').hidden=!$('card-answer').hidden; $('reveal').setAttribute('aria-expanded',String(!$('card-answer').hidden)); $('reveal').textContent=$('card-answer').hidden?'Reveal answer':'Hide answer'; });
 $('quiz-form').addEventListener('submit',event=>{
   event.preventDefault();
+  if(!data?.questions.length)return;
   const answers=data.questions.map((_,i)=>$(`answer-${i}`).value);
   const result=grade(data.questions,answers);
   const feedback=$('feedback'); feedback.replaceChildren(element('h3',`Score: ${result.correct}/${result.total} (${result.percent}%)`));
