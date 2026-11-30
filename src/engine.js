@@ -26,3 +26,31 @@ export function studyGuide(items, limit) {
   }).sort((a,b) => b.score-a.score || a.index-b.index).slice(0, limit).sort((a,b) => a.index-b.index);
   return { summary: ranked.map(x => x.sentence), keywords: terms.slice(0, 8).map(x => x[0]) };
 }
+
+// Prefer explicit definitions; otherwise blank out a meaningful source term.
+export function makeQuestions(items, limit) {
+  const rank = new Map(rankTerms(items));
+  const used = new Set();
+  const questions = [];
+  for (const sentence of items) {
+    const definition = sentence.match(/^([A-Za-z][A-Za-z -]{1,55}?)\s+(?:is|are|refers to|means)\s+(.+)/i);
+    const candidate = definition?.[1].trim();
+    const fallback = [...new Set(words(sentence))].sort((a,b) => (rank.get(b)-rank.get(a)) || b.length-a.length);
+    const answer = [candidate, ...fallback].find(w => w && words(w).length && !used.has(w.toLowerCase()));
+    if (!answer) continue;
+    const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = new RegExp(`\\b${escaped}\\b`, 'gi');
+    const prompt = sentence.replace(pattern, '_____');
+    if (prompt === sentence) continue;
+    used.add(answer.toLowerCase());
+    questions.push({prompt, answer, context: sentence});
+    if (questions.length >= limit) break;
+  }
+  return questions;
+}
+export function generate(text, limit = 5) {
+  validate(text);
+  if (!Number.isInteger(limit) || limit < 3 || limit > 8) throw new Error('Choose between 3 and 8 items.');
+  const items = sentences(text);
+  return {...studyGuide(items, limit), questions: makeQuestions(items, limit)};
+}
