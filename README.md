@@ -11,7 +11,15 @@ StudyAssist is a student productivity application that turns English course note
 - Use the responsive interface offline without an account, API key or paid service.
 
 ## Installation and launch
-**Easiest:** download or extract the project folder, then double-click `StudyAssist.html` to open it in Chrome, Edge or Firefox. This standalone build contains the same CSS and JavaScript as the modular source. No installation is required.
+### Normal users (Windows, macOS or Linux)
+1. From the GitHub repository page, select **Code → Download ZIP**, or use the supplied project ZIP.
+2. Extract the entire ZIP into a new folder.
+3. Open the extracted folder and double-click `StudyAssist.html` (or right-click and open with a current browser).
+4. Click **Load example notes**, then **Generate study materials**.
+
+No Node.js, Python, API key or installation is required for the standalone app. It contains the same CSS and JavaScript as the modular source. A GitHub Download ZIP does not include Git history; use the supplied full project ZIP or `git clone` if you need it.
+
+### Developers
 
 **Developer mode:** with Python 3 installed, open a terminal in the project folder and run `python -m http.server 8000 --bind 127.0.0.1`, then visit `http://127.0.0.1:8000`. On Windows, use `py` instead of `python` if needed. Press Ctrl+C to stop the server.
 
@@ -47,8 +55,15 @@ HTML5, CSS3, JavaScript ES modules, Node.js built-in testing, Git, ChatGPT. The 
 | `requirements.md` | Requirements specification |
 | `docs/` | Planning, AI usage log, testing and demo |
 
+## Privacy and troubleshooting
+- Notes are processed in memory, without external requests or persistent application storage. Clearing the session does not delete exported text files; remove those separately if needed.
+- If `index.html` does not work when double-clicked, use `StudyAssist.html` instead; ES modules in the developer version need a local server.
+- If generation fails, paste at least two distinct meaningful English sentences, up to 20,000 characters. Some notes may produce fewer questions than the selected maximum; repeated-only sentences may not produce any suitable single-blank questions.
+- If `npm` or `python` is not recognized, install the relevant developer tool or use the standalone version. If port 8000 is busy, choose another port and update the browser URL.
+- Answers ignore capitalization, incidental punctuation and word hyphens, but preserve decimal points and negative numeric signs. Synonyms are not automatically accepted.
+
 ## Testing and rebuilding
-Install Node.js 18 or newer if needed; no npm dependencies are required. Run `npm test`. Run `node tools/build.mjs` after changing the source to regenerate `StudyAssist.html`.
+Install Node.js 18 or newer if needed; no npm dependencies are required. Run `npm test` (21 unit tests passed in the final build; see [test report](docs/TEST_REPORT.md)). Run `node tools/build.mjs` after changing the source to regenerate `StudyAssist.html`.
 
 ## Limitations and future enhancements
 The extraction engine works best with clear English sentences and may select less useful keywords or awkward blanks from complex notes. Quiz grading expects the source term rather than synonyms; source accuracy is not verified. Future enhancements include PDF import, spaced repetition, semantic similarity for answers, optional LLM-generated questions and progress tracking.

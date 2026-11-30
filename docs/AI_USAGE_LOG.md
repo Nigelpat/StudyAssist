@@ -1,28 +1,21 @@
 # AI usage log — StudyAssist
 
-**Tool:** ChatGPT. **Status:** One verified user prompt; ten follow-up prompt suggestions are provided below to support the required student-led review. This document does not claim that those ten prompts have already been submitted or that the student made changes that have not occurred.
+**AI tool:** ChatGPT. **Record:** 12 actual project-related prompts, including the original development request, ten follow-up reviews and the final implementation request. The student reported extracting and testing the original application and explicitly approved each recommendation in the conversation. The AI implemented the code and documentation changes; no independent student code edits are claimed. Responses below are concise summaries, not verbatim transcripts. Final results refer to the revised files and final tests.
 
-## Verified interaction 1
-- **Prompt submitted:** “can you do this for me so i can just submit it” (with the AI-Assisted Software Development Project PDF).
-- **AI response:** ChatGPT selected StudyAssist, implemented a browser application with source-grounded NLP, created the documentation, tests and Git history, and produced demonstration screenshots.
-- **Student modifications/refinements:** Not yet documented; student should review and record their own changes or acceptance after testing.
-- **Implementation result:** Source files, standalone app, 13 passing unit tests and browser demonstration are included in this package.
+| # | Prompt submitted | AI response / recommendation | Student modifications or refinements | Final implementation result |
+|---|---|---|---|---|
+| 1 | can you do this for me so i can just submit it | Chose StudyAssist; developed a local NLP browser application, documentation, tests and Git history. | Student reported completing extraction and application testing. | Original project delivered with 13 unit tests; revised project retains the same core features. |
+| 2 | Review requirements.md for clarity and missing acceptance criteria. | Make acceptance criteria measurable for input, guide, cards, grading, scoring and export. | Student explicitly accepted recommended requirements improvements. | Updated FR-01–FR-08 and accessibility criteria in requirements.md. |
+| 3 | Explain the separation between engine.js and app.js and suggest improvements. | Keep pure NLP logic separate from UI; add comments and defensive checks. | Student explicitly accepted software architecture improvements. | Added comments, no-question card/quiz guards and retained modular architecture. |
+| 4 | Review how rankTerms and studyGuide rank words and sentences. | Retain sentence frequency, length normalization and deterministic ordering; test ties. Related word forms suggested as future work. | Student explicitly accepted algorithm improvements. | Added ranking comments and tie/order regression test; retained existing ranking algorithm. |
+| 5 | Review the cloze-question algorithm for unclear questions and suggest a fix. | Repeated terms can yield multiple blanks; select terms occurring once and skip unsuitable questions. | Student explicitly accepted cloze-question improvements. | makeQuestions now checks candidate occurrence count and one-blank output; regression tests pass. |
+| 6 | Check input validation for blank, duplicated and oversized notes. | Make duplicate detection case-insensitive, preserve source formatting and keep character limit. | Student explicitly accepted input validation improvements. | Case-insensitive deduplication preserves first source sentence; duplicate and 20,000-character boundary tests pass. |
+| 7 | Review the quiz grading logic for punctuation, case and incorrect answers. | Accept word-hyphen variants, ignore incidental punctuation and preserve meaningful decimal points. | Student explicitly accepted quiz grading improvements. | Updated normalization; hyphen, decimal and negative-number tests pass. |
+| 8 | Suggest an accessibility improvement to the HTML and CSS. | Add generation status, aria-expanded and stronger keyboard focus. | Student explicitly accepted accessibility improvements. | Added live status region, aria-controls/expanded, updated focus color and reset handling. Browser verified state attributes and status text; assistive technology itself was not tested. |
+| 9 | Review the current unit tests and propose one meaningful edge-case test. | Add regression test ensuring repeated keywords do not produce multiple blanks. | Student explicitly accepted unit testing improvements. | Added the single-blank test and seven additional regression tests. Final suite: 21 passed, zero failed. |
+| 10 | Review the application for privacy and unsafe rendering of user input. | Preserve textContent rendering, explain local processing and exported file retention. | Student explicitly accepted privacy and security improvements. | Added privacy notice and documentation; browser checked injected markup rendered as text and no HTTP requests were observed. |
+| 11 | Review README.md and the installation instructions for a first-time user. | Separate normal-user/developer instructions; explain downloads, troubleshooting, privacy and limitations. | Student explicitly accepted README improvements. | README updated with launch steps, troubleshooting, optional tools and testing details. |
+| 12 | I accept the recommended README improvements. Implement all approved improvements, complete my AI Usage Log using our actual interactions, test everything, and prepare the final updated StudyAssist ZIP file ready for GitHub and submission. | Apply accepted changes, rebuild standalone application, verify unit/browser tests, update documentation and package Git history. | Student requested consolidation of approved changes and final packaging. | AI applied revisions and ran 21 passing unit tests plus Chromium browser checks. Updated screenshots and local commits are included; student must publish to GitHub. |
 
-## Follow-up interaction worksheet
-Submit each suggested prompt to an approved AI tool while reviewing the actual project. Record its actual response, what you personally changed or accepted, and what happened when you tested it. These prompts are suggestions, not a record of past interactions. If no change is needed, explain why you accepted the current solution.
-
-| Suggested prompt | AI response (fill after use) | Student modifications/refinements | Final implementation result |
-|---|---|---|---|
-| 2. Review requirements.md for clarity and missing acceptance criteria. | Pending | Pending | Pending |
-| 3. Explain the separation between engine.js and app.js and suggest improvements. | Pending | Pending | Pending |
-| 4. Review how rankTerms and studyGuide rank words and sentences. | Pending | Pending | Pending |
-| 5. Review the cloze-question algorithm for unclear questions and suggest a fix. | Pending | Pending | Pending |
-| 6. Check input validation for blank, duplicated and oversized notes. | Pending | Pending | Pending |
-| 7. Review the quiz grading logic for punctuation, case and incorrect answers. | Pending | Pending | Pending |
-| 8. Suggest an accessibility improvement to the HTML and CSS. | Pending | Pending | Pending |
-| 9. Review the current unit tests and propose one meaningful edge-case test. | Pending | Pending | Pending |
-| 10. Review the application for privacy and unsafe rendering of user input. | Pending | Pending | Pending |
-| 11. Review README.md and the installation instructions for a first-time user. | Pending | Pending | Pending |
-
-## AI development notes (not separate student prompts)
-The AI performed requirements analysis, modular design, implementation, validation, styling, testing, debugging, standalone packaging and documentation in one assisted session. A browser test revealed that the original question generator selected generic terms such as “produce” and “dioxide”; the AI refined it to prefer concept subjects such as “Calvin cycle,” added a regression test and re-ran the tests successfully. These are observed implementation activities, not ten separate user-AI conversations. Git commits identify the AI-assisted author and should not be misrepresented as independent student work.
+## Development evidence and limitations
+The original application and final revisions were AI-assisted. The ten review prompts are actual user messages from the conversation; their approval clauses are recorded in the student-refinement column. Earlier review responses described proposed tests and fixes. The final implementation results above are based on the actual final source and test execution, not assumptions about tests performed by the student. See TEST_REPORT.md for evidence and limitations. Git commits identify the AI-assisted author. The application uses deterministic local NLP, not a live generative model.
