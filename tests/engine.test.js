@@ -14,3 +14,4 @@ test('extracts definitions and retains source context',()=>{const q=generate(sam
 test('grades normalized correct and incorrect answers',()=>{const q=generate(sample,3).questions;const r=grade(q,[' PHOTOSYNTHESIS! ','wrong','']);assert.equal(r.correct,1);assert.equal(r.percent,33);assert.equal(r.review.length,2);});
 test('grades perfect scores',()=>{const q=generate(sample,3).questions;assert.equal(grade(q,q.map(x=>x.answer)).percent,100);});
 test('export contains actual source material and answers',()=>{const t=exportText(generate(sample));assert.match(t,/STUDY GUIDE/);assert.match(t,/Answer: Photosynthesis/);});
+test('prefers concept subjects over generic verbs in process notes',()=>{const q=generate('The Calvin cycle uses carbon dioxide to produce sugars. Cellular respiration releases energy from glucose.').questions;assert.deepEqual(q.map(x=>x.answer),['Calvin cycle','Cellular respiration']);});

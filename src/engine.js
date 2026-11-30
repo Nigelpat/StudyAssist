@@ -34,7 +34,8 @@ export function makeQuestions(items, limit) {
   const questions = [];
   for (const sentence of items) {
     const definition = sentence.match(/^([A-Za-z][A-Za-z -]{1,55}?)\s+(?:is|are|refers to|means)\s+(.+)/i);
-    const candidate = definition?.[1].trim();
+    const subject = sentence.match(/^(?:The\s+)?([A-Za-z][A-Za-z -]{1,55}?)\s+(?:uses?|produces?|releases?|absorbs?|contains?|converts?|regulates?|stores?|provides?|requires?|occurs?|consists of)\s+/i);
+    const candidate = (definition?.[1] || subject?.[1])?.trim();
     const fallback = [...new Set(words(sentence))].sort((a,b) => (rank.get(b)-rank.get(a)) || b.length-a.length);
     const answer = [candidate, ...fallback].find(w => w && words(w).length && !used.has(w.toLowerCase()));
     if (!answer) continue;
