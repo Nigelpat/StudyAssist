@@ -54,3 +54,14 @@ export function generate(text, limit = 5) {
   const items = sentences(text);
   return {...studyGuide(items, limit), questions: makeQuestions(items, limit)};
 }
+
+const normalize = value => String(value ?? '').toLowerCase().trim().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+export function grade(questions, answers) {
+  const results = questions.map((q, i) => ({...q, correct: Boolean(normalize(answers[i])) && normalize(answers[i]) === normalize(q.answer)}));
+  const correct = results.filter(r => r.correct).length;
+  return {results, correct, total: results.length, percent: results.length ? Math.round(100*correct/results.length) : 0,
+    review: results.filter(r => !r.correct).map(r => r.answer)};
+}
+export function exportText(data) {
+  return ['STUDYASSIST — REVIEW MATERIAL', '', 'STUDY GUIDE', ...data.summary.map(s => '- '+s), '', 'KEYWORDS', data.keywords.join(', '), '', 'FLASHCARDS', ...data.questions.flatMap((q,i) => [`${i+1}. ${q.prompt}`, `   Answer: ${q.answer}`])].join('\n');
+}
